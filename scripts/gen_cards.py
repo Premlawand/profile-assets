@@ -201,6 +201,16 @@ def numbers(u):
     return frame(w, h, "~/ the numbers", "\n".join(parts))
 
 
+THEMES = {
+    "": dict(BG="#0d1117", PANEL="#161b22", BORDER="#30363d", GREEN="#39d353", GREEN_DIM="#26a641"),
+    "-pink": dict(BG="#0d0816", PANEL="#1a1026", BORDER="#3b2550", GREEN="#ff79c6", GREEN_DIM="#bd93f9"),
+}
+
+
+def set_theme(name):
+    globals().update(THEMES[name])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     u = gql()
@@ -215,16 +225,23 @@ def main():
         lang_axes.append(("—", 0))
     peak = max(v for _, v in lang_axes) or 1
 
-    files = {
-        "header.svg": header(),
-        "skill-radar.svg": radar(f"{USER.lower()} · skill radar", SKILLS, 3, lambda v: f"{100 * v / 3:.0f}%"),
-        "lang-radar.svg": radar(f"{USER.lower()} · language mix", lang_axes, peak, lambda v: f"{v:.1f}%"),
-        "numbers.svg": numbers(u),
-    }
+    set_theme("")
+    files = {"header.svg": header()}
+    for suffix in THEMES:
+        set_theme(suffix)
+        files.update(themed(suffix, lang_axes, peak, u))
     for name, svg in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(svg)
         print("wrote", name)
+
+
+def themed(suffix, lang_axes, peak, u):
+    return {
+        f"skill-radar{suffix}.svg": radar(f"{USER.lower()} · skill radar", SKILLS, 3, lambda v: f"{100 * v / 3:.0f}%"),
+        f"lang-radar{suffix}.svg": radar(f"{USER.lower()} · language mix", lang_axes, peak, lambda v: f"{v:.1f}%"),
+        f"numbers{suffix}.svg": numbers(u),
+    }
 
 
 if __name__ == "__main__":

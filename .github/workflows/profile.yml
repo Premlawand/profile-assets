@@ -40,6 +40,7 @@ jobs:
           outputs: |
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake-pink.svg?color_snake=#ff79c6&color_dots=#1a1026,#4a1f5c,#8a3a8f,#d45fb0,#ff79c6&color_background=#0d0816
 
       - name: Collect
         run: cp profile-3d-contrib/*.svg dist/
