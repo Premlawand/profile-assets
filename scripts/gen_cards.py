@@ -241,7 +241,56 @@ def themed(suffix, lang_axes, peak, u):
         f"skill-radar{suffix}.svg": radar(f"{USER.lower()} · skill radar", SKILLS, 3, lambda v: f"{100 * v / 3:.0f}%"),
         f"lang-radar{suffix}.svg": radar(f"{USER.lower()} · language mix", lang_axes, peak, lambda v: f"{v:.1f}%"),
         f"numbers{suffix}.svg": numbers(u),
+        f"activity{suffix}.svg": activity(u),
     }
+
+
+def activity(u, n_days=31):
+    """Area line chart of daily contributions over the last n_days."""
+    days = sorted(
+        (d for wk in u["contributionsCollection"]["contributionCalendar"]["weeks"] for d in wk["contributionDays"]),
+        key=lambda d: d["date"],
+    )[-n_days:]
+    w, h = 860, 330
+    left, right, top, bottom = 56, 24, 78, 62
+    pw, ph = w - left - right, h - top - bottom
+    peak = max([d["contributionCount"] for d in days] + [1])
+    step = max(1, math.ceil(peak / 5))
+    ymax = step * 5
+    xs = [left + pw * i / max(1, len(days) - 1) for i in range(len(days))]
+    ys = [top + ph * (1 - d["contributionCount"] / ymax) for d in days]
+
+    # smooth path (Catmull-Rom -> cubic Bezier)
+    pts = list(zip(xs, ys))
+    path = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for i in range(len(pts) - 1):
+        p0 = pts[i - 1] if i else pts[i]
+        p1, p2 = pts[i], pts[i + 1]
+        p3 = pts[i + 2] if i + 2 < len(pts) else p2
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, min(top + ph, p1[1] + (p2[1] - p0[1]) / 6))
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, min(top + ph, p2[1] - (p3[1] - p1[1]) / 6))
+        path += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+    area = path + f" L{xs[-1]:.1f},{top + ph} L{xs[0]:.1f},{top + ph} Z"
+
+    parts = [
+        f'<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{GREEN_DIM}" stop-opacity="0.55"/><stop offset="1" stop-color="{GREEN_DIM}" stop-opacity="0.02"/>'
+        f"</linearGradient></defs>",
+        f'<text x="{w / 2}" y="60" text-anchor="middle" class="g" font-size="15" font-weight="700">{escape(USER[:4])}\'s contribution graph · last {len(days)} days</text>',
+    ]
+    for k in range(6):
+        y = top + ph * k / 5
+        parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + pw}" y2="{y:.1f}" stroke="{BORDER}" stroke-dasharray="3 4"/>')
+        parts.append(f'<text x="{left - 10}" y="{y + 4:.1f}" text-anchor="end" class="m" font-size="11">{ymax - step * k}</text>')
+    for x, d in zip(xs, days):
+        parts.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top + ph}" stroke="{BORDER}" stroke-opacity="0.45"/>')
+        parts.append(f'<text x="{x:.1f}" y="{top + ph + 18}" text-anchor="middle" class="m" font-size="10.5">{int(d["date"][-2:])}</text>')
+    parts.append(f'<text x="{left + pw / 2}" y="{h - 14}" text-anchor="middle" class="m" font-size="11">days</text>')
+    parts.append(f'<path d="{area}" fill="url(#area)"/>')
+    parts.append(f'<path d="{path}" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
+    for x, y in pts:
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="#ffffff" stroke="{GREEN}" stroke-width="2"/>')
+    return frame(w, h, "~/ activity", "\n".join(parts))
 
 
 if __name__ == "__main__":
