@@ -2,4 +2,8 @@
 
 Assets and automation for my [GitHub profile](https://github.com/Premlawand).
 
-- `.github/workflows/snake.yml` generates the contribution snake every 12 hours and publishes it to the `output` branch.
+`.github/workflows/profile.yml` runs every 12 hours and publishes to the `output` branch:
+
+- `scripts/gen_cards.py`: terminal-style header, skill radar, language-mix radar and "the numbers" card
+- 3D contribution calendar ([github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib))
+- contribution snake ([Platane/snk](https://github.com/Platane/snk))
