@@ -10,3 +10,4 @@
 - Update 8: profile assets maintenance
 - Update 9: profile assets maintenance
 - Update 10: profile assets maintenance
+- Update 11: profile assets maintenance
