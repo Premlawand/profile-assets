@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#4a1856"/>
+      <stop offset="0.55" stop-color="#1c0b2b"/>
+      <stop offset="1" stop-color="#0b0612"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff79c6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ff79c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3440"/>
+      <stop offset="1" stop-color="#141a21"/>
+    </linearGradient>
+    <linearGradient id="hoodIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#1a222c"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dcc8"/>
+      <stop offset="1" stop-color="#e9bfa3"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b3b8a"/>
+      <stop offset="0.6" stop-color="#2a1f4d"/>
+      <stop offset="1" stop-color="#140f26"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="50%" cy="60%" r="60%">
+      <stop offset="0" stop-color="#ffd1f0"/>
+      <stop offset="0.45" stop-color="#ff79c6"/>
+      <stop offset="1" stop-color="#6a1b9a"/>
+    </radialGradient>
+    <clipPath id="circle"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#circle)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- matrix rain -->
+    <g font-family="Consolas, monospace" font-size="16" fill="#ff79c6">
+      <text x="28" y="60" opacity="0.25">1 0 1</text>
+      <text x="40" y="120" opacity="0.18">0x7f</text>
+      <text x="22" y="190" opacity="0.22">SOC</text>
+      <text x="36" y="260" opacity="0.15">1 1 0</text>
+      <text x="420" y="70" opacity="0.22">0 1 1</text>
+      <text x="440" y="140" opacity="0.18">IOC</text>
+      <text x="430" y="210" opacity="0.25">1 0</text>
+      <text x="446" y="280" opacity="0.15">0xff</text>
+      <text x="90" y="40" opacity="0.12">01101</text>
+      <text x="350" y="36" opacity="0.12">10010</text>
+    </g>
+    <g stroke="#ff79c6" stroke-opacity="0.08">
+      <path d="M0 400 H512 M0 440 H512 M0 480 H512"/>
+      <path d="M64 380 V512 M128 380 V512 M192 380 V512 M256 380 V512 M320 380 V512 M384 380 V512 M448 380 V512"/>
+    </g>
+    <circle cx="256" cy="240" r="210" fill="url(#glow)"/>
+
+    <!-- body / hoodie shoulders -->
+    <path d="M70 512 C80 420 140 380 200 368 L312 368 C372 380 432 420 442 512 Z" fill="url(#hood)"/>
+    <!-- hoodie centre seam + zipper -->
+    <path d="M256 392 V512" stroke="#0b0f14" stroke-width="4"/>
+    <!-- shield emblem -->
+    <g transform="translate(332 430)">
+      <path d="M22 0 L42 7 V24 C42 37 33 46 22 51 C11 46 2 37 2 24 V7 Z" fill="#0d1117" stroke="#ff79c6" stroke-width="3"/>
+      <path d="M12 25 L19 32 L32 18" fill="none" stroke="#ff79c6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- headphones around neck -->
+    <path d="M168 392 C190 432 322 432 344 392" fill="none" stroke="#0b0f14" stroke-width="16" stroke-linecap="round"/>
+    <path d="M168 392 C190 432 322 432 344 392" fill="none" stroke="#ff79c6" stroke-width="3" stroke-opacity="0.8"/>
+    <rect x="146" y="368" width="40" height="50" rx="14" fill="#11161c" stroke="#ff79c6" stroke-width="3"/>
+    <rect x="326" y="368" width="40" height="50" rx="14" fill="#11161c" stroke="#ff79c6" stroke-width="3"/>
+
+    <!-- hood (back) -->
+    <path d="M256 70 C150 70 104 160 110 250 C114 320 150 372 200 392 L312 392 C362 372 398 320 402 250 C408 160 362 70 256 70 Z" fill="url(#hood)"/>
+    <!-- hood opening -->
+    <path d="M256 98 C176 98 140 170 144 248 C148 312 184 360 230 376 L282 376 C328 360 364 312 368 248 C372 170 336 98 256 98 Z" fill="url(#hoodIn)"/>
+
+    <!-- neck -->
+    <path d="M230 318 C232 340 230 360 224 378 C244 388 268 388 288 378 C282 360 280 340 282 318 Z" fill="#e3b597"/>
+    <path d="M232 330 C246 346 266 346 280 330 L281 344 C266 356 246 356 231 344 Z" fill="#b9856b" opacity="0.55"/>
+
+    <!-- back hair -->
+    <path d="M168 210 C160 150 200 112 256 112 C312 112 352 150 344 210 L350 290 L320 250 L192 250 L162 290 Z" fill="url(#hair)"/>
+
+    <!-- face -->
+    <path d="M184 200 C184 150 216 128 256 128 C296 128 328 150 328 200 C328 262 304 312 270 338 C262 344 250 344 242 338 C208 312 184 262 184 200 Z" fill="url(#skin)"/>
+    <!-- ears -->
+    <ellipse cx="184" cy="236" rx="10" ry="18" fill="#e9bfa3"/>
+    <ellipse cx="328" cy="236" rx="10" ry="18" fill="#e9bfa3"/>
+    <!-- face shadow under hair -->
+    <path d="M186 196 C210 214 302 214 326 196 L326 214 C300 228 212 228 186 214 Z" fill="#c99a80" opacity="0.35"/>
+
+    <!-- eyes -->
+    <g>
+      <!-- left eye -->
+      <path d="M198 246 C206 228 232 222 248 236 L246 262 C236 274 212 274 202 262 Z" fill="#ffffff"/>
+      <ellipse cx="225" cy="252" rx="14" ry="19" fill="url(#iris)"/>
+      <ellipse cx="225" cy="255" rx="6.5" ry="9.5" fill="#1a0620"/>
+      <circle cx="219" cy="244" r="5.5" fill="#ffffff"/>
+      <circle cx="231" cy="262" r="2.5" fill="#ffffff" opacity="0.9"/>
+      <path d="M192 248 C200 226 232 218 250 234" fill="none" stroke="#0c1017" stroke-width="6" stroke-linecap="round"/>
+      <path d="M192 248 L186 254" stroke="#0c1017" stroke-width="4" stroke-linecap="round"/>
+      <path d="M206 268 C214 274 234 274 242 266" fill="none" stroke="#b07c66" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- right eye -->
+      <path d="M314 246 C306 228 280 222 264 236 L266 262 C276 274 300 274 310 262 Z" fill="#ffffff"/>
+      <ellipse cx="287" cy="252" rx="14" ry="19" fill="url(#iris)"/>
+      <ellipse cx="287" cy="255" rx="6.5" ry="9.5" fill="#1a0620"/>
+      <circle cx="281" cy="244" r="5.5" fill="#ffffff"/>
+      <circle cx="293" cy="262" r="2.5" fill="#ffffff" opacity="0.9"/>
+      <path d="M320 248 C312 226 280 218 262 234" fill="none" stroke="#0c1017" stroke-width="6" stroke-linecap="round"/>
+      <path d="M320 248 L326 254" stroke="#0c1017" stroke-width="4" stroke-linecap="round"/>
+      <path d="M306 268 C298 274 278 274 270 266" fill="none" stroke="#b07c66" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- brows (slightly determined) -->
+      <path d="M204 216 C216 210 234 210 246 218" fill="none" stroke="#1b2330" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M308 216 C296 210 278 210 266 218" fill="none" stroke="#1b2330" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- blush -->
+    <ellipse cx="212" cy="284" rx="13" ry="5" fill="#ff8a8a" opacity="0.28"/>
+    <ellipse cx="300" cy="284" rx="13" ry="5" fill="#ff8a8a" opacity="0.28"/>
+    <!-- nose + mouth -->
+    <path d="M258 270 L254 286 L260 287" fill="none" stroke="#c18c72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M244 306 C252 312 262 312 270 305" fill="none" stroke="#9a5f4e" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- front hair / bangs -->
+    <path d="M172 232
+             C160 160 196 104 258 102
+             C318 102 356 150 342 236
+             L332 196 L326 240 L312 182 L302 230 L288 168
+             L280 214 L266 160 L252 222 L242 166
+             L230 224 L222 176 L208 238 L202 190 L190 252 L184 210 Z" fill="url(#hair)"/>
+    <!-- side locks over the ears -->
+    <path d="M180 200 C170 240 172 280 182 306 L192 268 L188 232 Z" fill="url(#hair)"/>
+    <path d="M334 200 C344 240 342 280 332 306 L322 268 L326 232 Z" fill="url(#hair)"/>
+    <!-- anime shine ring -->
+    <path d="M206 150 C226 132 288 132 310 150" fill="none" stroke="#d7b8ff" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round" stroke-dasharray="34 8 22 8 40"/>
+    <path d="M214 146 C236 134 280 134 300 146" fill="none" stroke="#ff79c6" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- hood rim highlight -->
+    <path d="M256 98 C176 98 140 170 144 248 C148 312 184 360 230 376" fill="none" stroke="#ff79c6" stroke-opacity="0.35" stroke-width="3"/>
+    <path d="M256 98 C336 98 372 170 368 248 C364 312 328 360 282 376" fill="none" stroke="#ff79c6" stroke-opacity="0.35" stroke-width="3"/>
+
+    <!-- hoodie strings -->
+    <path d="M232 380 C230 410 226 430 228 452" fill="none" stroke="#c9d1d9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M280 380 C282 410 286 430 284 452" fill="none" stroke="#c9d1d9" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="228" cy="456" r="5" fill="#ff79c6"/>
+    <circle cx="284" cy="456" r="5" fill="#ff79c6"/>
+  </g>
+</svg>
