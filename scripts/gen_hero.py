@@ -6,24 +6,38 @@ import base64
 import sys
 
 import cv2
+import numpy as np
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 NAME = "Prem Lawand"
 ROLE = "CYBERSECURITY TRAINEE · SOC ANALYST L1"
 
-W, H = 860, 480
-P = 320                      # portrait size
-PX, PY = (W - P) / 2, 24
-NAME_Y, ROLE_Y = 392, 432
+W, H = 860, 500
+P = 380                      # portrait box size (photo + headroom)
+PX, PY = (W - P) / 2, 8
+NAME_Y, ROLE_Y = 420, 458
 FS = 34                      # name font size
 CH = FS * 0.6                # monospace advance
 T = 12.0                     # loop length in seconds
 
-img = cv2.imread(SRC)
-img = cv2.resize(img, (P * 2, P * 2), interpolation=cv2.INTER_AREA)
-ok, jpg = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 88])
-b64 = base64.b64encode(jpg.tobytes()).decode()
+src = cv2.imread(SRC).astype(np.float32)
 # background colour taken from the portrait's corner so the edges blend
+bgc = src[4, 4].copy()
+# give the photo headroom: put it on a larger canvas (bottom-aligned) and feather its top/side edges
+S = src.shape[0]
+C = int(S * 1.32)
+canvas = np.zeros((C, C, 3), np.float32) + bgc
+ramp = S * 0.16
+yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+m = np.clip(yy / ramp, 0, 1) * np.clip(xx / ramp, 0, 1) * np.clip((S - 1 - xx) / ramp, 0, 1)
+m = (m * m * (3 - 2 * m))[..., None]
+x0, y0 = (C - S) // 2, C - S
+canvas[y0:, x0:x0 + S] = src * m + bgc * (1 - m)
+small = cv2.resize(canvas, (P * 2, P * 2), interpolation=cv2.INTER_AREA)
+small += np.random.default_rng(1).normal(0, 1.1, small.shape).astype(np.float32)  # dither: no banding rings
+img = small.clip(0, 255).astype(np.uint8)
+ok, jpg = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 94])
+b64 = base64.b64encode(jpg.tobytes()).decode()
 b, g, r = [int(x) for x in img[4, 4]]
 BG = f"#{r:02x}{g:02x}{b:02x}"
 
@@ -60,8 +74,8 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
   <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#ff79c6"/><stop offset="0.5" stop-color="#bd93f9"/><stop offset="1" stop-color="#7df9ff"/>
   </linearGradient>
-  <radialGradient id="soft" cx="50%" cy="45%" r="55%">
-    <stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+  <radialGradient id="soft" cx="50%" cy="55%" r="52%">
+    <stop offset="0.7" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
   </radialGradient>
   <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
