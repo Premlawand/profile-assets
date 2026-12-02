@@ -10,3 +10,4 @@ Assets and automation for my [GitHub profile](https://github.com/Premlawand).
 - `scripts/gen_banner.py`: synthwave banner (`assets/banner-synthwave.svg`) with the pink avatar embedded
 - every card is also built in a pink-purple theme (`*-pink.svg`)
 - `scripts/gen_avatar.py`: original shonen-style avatar (`avatar.png` green, `avatar-pink.png` pink); the earlier calm avatars are kept as `avatar-classic*.png`
+- `scripts/gen_static.py`: pink About, Certifications and Project cards in `assets/`

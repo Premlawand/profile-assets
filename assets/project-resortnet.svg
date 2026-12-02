@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="210" viewBox="0 0 420 210" role="img" aria-label="ResortNet Hotel Network Design">
+<style>
+  .s { font-family: 'Segoe UI','Trebuchet MS',Arial,sans-serif; } .m { font-family: Consolas,'Courier New',monospace; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  .r { animation: rise .6s ease both; }
+</style>
+<defs>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff79c6"/><stop offset="0.5" stop-color="#bd93f9"/><stop offset="1" stop-color="#7df9ff"/>
+  </linearGradient>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#160d24"/><stop offset="1" stop-color="#0d0816"/>
+  </linearGradient>
+  <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffe680"/><stop offset="0.5" stop-color="#ff79c6"/><stop offset="1" stop-color="#bd93f9"/>
+  </linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="417" height="207" rx="16" fill="url(#fill)" stroke="url(#edge)" stroke-width="2"/>
+<rect x="12" y="22" width="4" height="166" rx="2" fill="#7df9ff"/>
+<text x="28" y="40" class="m" font-size="12" fill="#7df9ff">NETWORK ARCHITECTURE</text>
+<text x="28" y="70" class="s" font-size="19" font-weight="700" fill="#f2e9ff">ResortNet Hotel Network Design</text>
+<text x="28" y="100" class="s" font-size="14" fill="#a99bc2">Multi-floor hotel network with VLAN</text>
+<text x="28" y="121" class="s" font-size="14" fill="#a99bc2">segmentation, routing and wireless APs.</text>
+<g transform="translate(28 156)"><rect width="110" height="24" rx="12" fill="#7df9ff" fill-opacity="0.14" stroke="#7df9ff" stroke-opacity="0.6"/><text x="55" y="16.5" text-anchor="middle" class="m" font-size="12" fill="#7df9ff">Packet Tracer</text></g>
+<g transform="translate(146 156)"><rect width="44" height="24" rx="12" fill="#7df9ff" fill-opacity="0.14" stroke="#7df9ff" stroke-opacity="0.6"/><text x="22" y="16.5" text-anchor="middle" class="m" font-size="12" fill="#7df9ff">VLAN</text></g>
+<g transform="translate(198 156)"><rect width="66" height="24" rx="12" fill="#7df9ff" fill-opacity="0.14" stroke="#7df9ff" stroke-opacity="0.6"/><text x="33" y="16.5" text-anchor="middle" class="m" font-size="12" fill="#7df9ff">Routing</text></g>
+</svg>
