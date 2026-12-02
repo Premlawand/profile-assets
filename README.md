@@ -11,3 +11,4 @@ Assets and automation for my [GitHub profile](https://github.com/Premlawand).
 - every card is also built in a pink-purple theme (`*-pink.svg`)
 - `scripts/gen_avatar.py`: original shonen-style avatar (`avatar.png` green, `avatar-pink.png` pink); the earlier calm avatars are kept as `avatar-classic*.png`
 - `scripts/gen_static.py`: pink About, Certifications and Project cards in `assets/`
+- `scripts/gen_hero.py`: animated hero (`assets/hero.svg`): portrait reveals top-down from darkness, name types out
