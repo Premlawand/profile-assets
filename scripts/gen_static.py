@@ -7,16 +7,20 @@ import os
 import sys
 from html import escape
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fonts import MONO, SANS, SERIF, font_css  # noqa: E402
+
 AVATAR, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 
 BG, PANEL, BORDER = "#0d0816", "#160d24", "#3b2550"
 PINK, PURPLE, CYAN, TEXT, MUTED = "#ff79c6", "#bd93f9", "#7df9ff", "#f2e9ff", "#a99bc2"
-SANS = "'Segoe UI','Trebuchet MS',Arial,sans-serif"
-MONO = "Consolas,'Courier New',monospace"
 
+FONT_CSS = font_css("playfair-700", "playfair-700i", "inter-400", "inter-600", "inter-700", "jbmono-500")
 STYLE = f"""<style>
-  .s {{ font-family: {SANS}; }} .m {{ font-family: {MONO}; }}
+  {FONT_CSS}
+  .s {{ font-family: {SANS}; }} .m {{ font-family: {MONO}; font-weight: 500; }}
+  .serif {{ font-family: {SERIF}; font-weight: 700; }} .it {{ font-style: italic; }}
   @keyframes rise {{ from {{ opacity: 0; transform: translateY(8px) }} to {{ opacity: 1; transform: none }} }}
   .r {{ animation: rise .6s ease both; }}
 </style>"""
@@ -69,14 +73,14 @@ about_lines = [
 W, H = 860, 330
 parts = [
     f'<text x="40" y="58" class="m" font-size="14" fill="{MUTED}">~/about-me</text>',
-    f'<text x="40" y="96" class="s" font-size="30" font-weight="700" fill="url(#title)">Defender in training.</text>',
+    f'<text x="40" y="96" class="serif it" font-size="36" fill="url(#title)">Defender in training.</text>',
 ]
 for i, (k, v) in enumerate(about_lines):
     y = 140 + i * 36
     parts.append(
         f'<g class="r" style="animation-delay:{0.15 * i:.2f}s">'
         f'<path d="M42 {y - 9} l8 5 l-8 5 z" fill="{PINK}"/>'
-        f'<text x="60" y="{y}" class="s" font-size="16"><tspan fill="{TEXT}" font-weight="700">{escape(k)}</tspan>'
+        f'<text x="60" y="{y}" class="s" font-size="16" font-weight="400"><tspan fill="{TEXT}" font-weight="600">{escape(k)}</tspan>'
         f'<tspan fill="{MUTED}">  {escape(v)}</tspan></text></g>'
     )
 parts.append(
@@ -105,7 +109,7 @@ for i, (title, issuer, when, color) in enumerate(certs):
         f'<g class="r" style="animation-delay:{0.12 * i:.2f}s">'
         f'<rect x="{x:.0f}" y="{y}" width="{cw:.0f}" height="{ch}" rx="12" fill="{BG}" stroke="{color}" stroke-opacity="0.45"/>'
         f'{shield(x + 16, y + 17, 0.95, color)}'
-        f'<text x="{x + 70:.0f}" y="{y + 34}" class="s" font-size="16" font-weight="700" fill="{TEXT}">{escape(t)}</text>'
+        f'<text x="{x + 70:.0f}" y="{y + 34}" class="serif" font-size="17" fill="{TEXT}">{escape(t)}</text>'
         f'<text x="{x + 70:.0f}" y="{y + 58}" class="s" font-size="13" fill="{MUTED}">{escape(issuer)}</text>'
         f'<g transform="translate({x + cw - cwid - 14:.0f} {y + 42})">{c}</g></g>'
     )
@@ -131,7 +135,7 @@ for slug, title, tag, desc, tech, color in projects:
     parts = [
         f'<rect x="12" y="22" width="4" height="{H - 44}" rx="2" fill="{color}"/>',
         f'<text x="28" y="40" class="m" font-size="12" fill="{color}">{escape(tag.upper())}</text>',
-        f'<text x="28" y="70" class="s" font-size="19" font-weight="700" fill="{TEXT}">{escape(title)}</text>',
+        f'<text x="28" y="70" class="serif" font-size="20" fill="{TEXT}">{escape(title)}</text>',
     ]
     for i, line in enumerate(desc):
         parts.append(f'<text x="28" y="{100 + i * 21}" class="s" font-size="14" fill="{MUTED}">{escape(line)}</text>')

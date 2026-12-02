@@ -3,10 +3,14 @@
 Usage: python scripts/gen_hero.py <portrait-dark.png> <out.svg>
 """
 import base64
+import os
 import sys
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fonts import SANS, SERIF, font_css  # noqa: E402
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 NAME = "Prem Lawand"
@@ -15,9 +19,9 @@ ROLE = "CYBERSECURITY TRAINEE · SOC ANALYST L1"
 W, H = 860, 500
 P = 380                      # portrait box size (photo + headroom)
 PX, PY = (W - P) / 2, 8
-NAME_Y, ROLE_Y = 420, 458
-FS = 34                      # name font size
-CH = FS * 0.6                # monospace advance
+NAME_Y, ROLE_Y = 428, 466
+FS = 48                      # name font size
+NAME_W = 300                 # name width (fixed via textLength)
 T = 12.0                     # loop length in seconds
 
 src = cv2.imread(SRC).astype(np.float32)
@@ -53,21 +57,26 @@ def kt(*pairs):
 rev_t, rev_v = kt((0, -P), (0.4, -P), (3.2, P * 0.15), (10.6, P * 0.15), (11.4, -P), (12, -P))
 # 2. brightness lift while revealing
 dim_t, dim_v = kt((0, 0.85), (0.4, 0.85), (3.4, 0.0), (10.6, 0.0), (11.4, 0.85), (12, 0.85))
-# 3. typing: clip width grows one character at a time
+# 3. letters appear one by one, an underline grows with them
 n = len(NAME)
-steps = [(0, 0), (3.0, 0)]
-for i in range(1, n + 1):
-    steps.append((3.0 + i * 0.16, round(i * CH + 2, 1)))
-steps += [(10.6, round(n * CH + 2, 1)), (10.7, 0), (12, 0)]
-typ_t = ";".join(f"{s / T:.4f}" for s, _ in steps)
-typ_v = ";".join(str(v) for _, v in steps)
-cur_t = ";".join(f"{s / T:.4f}" for s, _ in steps)
-cur_v = ";".join(str(v) for _, v in steps)
+LETTER_START, LETTER_STEP = 3.0, 0.14
+type_end = LETTER_START + n * LETTER_STEP
+line_t, line_v = kt((0, 0), (LETTER_START, 0), (type_end, NAME_W), (10.6, NAME_W), (11.0, 0), (12, 0))
+
+
+def letter_anim(i):
+    on = LETTER_START + i * LETTER_STEP
+    t, v = kt((0, 0), (on, 0), (on + 0.25, 1), (10.6, 1), (11.0, 0), (12, 0))
+    return f'<animate attributeName="fill-opacity" values="{v}" keyTimes="{t}" dur="{T}s" repeatCount="indefinite"/>'
+
+
+letters = "".join(
+    f'<tspan fill-opacity="0">{ch if ch != " " else "&#160;"}{letter_anim(i)}</tspan>' for i, ch in enumerate(NAME)
+)
 # 4. role + badges line fade in
 role_t, role_v = kt((0, 0), (5.0, 0), (5.8, 1), (10.6, 1), (11.0, 0), (12, 0))
 
-name_w = n * CH
-nx = (W - name_w) / 2
+nx = (W - NAME_W) / 2
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{NAME} — {ROLE.title()}">
 <defs>
@@ -88,11 +97,12 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
       <animate attributeName="y" values="{';'.join(str(PY + float(v)) for v in rev_v.split(';'))}" keyTimes="{rev_t}" dur="{T}s" repeatCount="indefinite"/>
     </rect>
   </mask>
-  <clipPath id="typing"><rect x="{nx - 1:.1f}" y="{NAME_Y - FS}" width="0" height="{FS + 12}">
-    <animate attributeName="width" values="{typ_v}" keyTimes="{typ_t}" calcMode="discrete" dur="{T}s" repeatCount="indefinite"/>
-  </rect></clipPath>
+  <linearGradient id="nameFill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffe9a8"/><stop offset="0.5" stop-color="#ff9bd6"/><stop offset="1" stop-color="#c9a8ff"/>
+  </linearGradient>
+  <style>{font_css("playfair-700", "inter-600")}</style>
   <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
-    <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>
 
@@ -108,19 +118,16 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
   </g>
 </g>
 
-<!-- name typing -->
-<g clip-path="url(#typing)">
-  <text x="{nx:.1f}" y="{NAME_Y}" font-family="Consolas,'Courier New',monospace" font-size="{FS}" font-weight="700"
-        fill="#ff79c6" filter="url(#glow)" textLength="{name_w:.1f}" lengthAdjust="spacingAndGlyphs">{NAME}</text>
-</g>
-<rect y="{NAME_Y - FS + 6}" width="14" height="{FS - 4}" fill="#ff79c6">
-  <animate attributeName="x" values="{';'.join(f'{nx + float(v):.1f}' for v in cur_v.split(';'))}" keyTimes="{cur_t}" calcMode="discrete" dur="{T}s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="1;0;1" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/>
+<!-- name: letters fade in one by one -->
+<text x="{W / 2}" y="{NAME_Y}" text-anchor="middle" font-family="{SERIF}" font-size="{FS}" font-weight="700"
+      fill="url(#nameFill)" filter="url(#glow)" textLength="{NAME_W}" lengthAdjust="spacingAndGlyphs">{letters}</text>
+<rect x="{nx}" y="{NAME_Y + 12}" width="0" height="2" rx="1" fill="url(#nameFill)">
+  <animate attributeName="width" values="{line_v}" keyTimes="{line_t}" dur="{T}s" repeatCount="indefinite"/>
 </rect>
 
 <!-- role -->
-<text x="{W / 2}" y="{ROLE_Y}" text-anchor="middle" font-family="'Segoe UI','Trebuchet MS',Arial,sans-serif" font-size="15"
-      font-weight="700" letter-spacing="3" fill="#7df9ff" opacity="0">{ROLE}
+<text x="{W / 2}" y="{ROLE_Y}" text-anchor="middle" font-family="{SANS}" font-size="14"
+      font-weight="600" letter-spacing="4" fill="#7df9ff" opacity="0">{ROLE}
   <animate attributeName="opacity" values="{role_v}" keyTimes="{role_t}" dur="{T}s" repeatCount="indefinite"/>
 </text>
 </svg>

@@ -16,6 +16,9 @@ import sys
 import urllib.request
 from html import escape
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fonts import MONO, SANS, SERIF, font_css  # noqa: E402
+
 USER = "Premlawand"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 
@@ -26,7 +29,8 @@ GREEN = "#39d353"
 GREEN_DIM = "#26a641"
 TEXT = "#c9d1d9"
 MUTED = "#8b949e"
-FONT = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
+FONT = MONO
+FONT_CSS = font_css("jbmono-500", "jbmono-700", "inter-700", "playfair-700i")
 
 # Average proficiency per category (scale 1-3) from the portfolio's data/skills.ts
 SKILLS = [
@@ -80,7 +84,9 @@ def frame(w, h, title, body):
     """A dark terminal window with traffic-light dots and a title."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">
 <style>
-  text {{ font-family: {FONT}; }}
+  {FONT_CSS}
+  text {{ font-family: {FONT}; font-weight: 500; }}
+  .n {{ font-family: {SANS}; font-weight: 700; }} .serif {{ font-family: {SERIF}; font-style: italic; font-weight: 700; }}
   .t {{ fill: {TEXT}; }} .m {{ fill: {MUTED}; }} .g {{ fill: {GREEN}; }}
   @keyframes fade {{ from {{ opacity: 0 }} to {{ opacity: 1 }} }}
   @keyframes blink {{ 50% {{ opacity: 0 }} }}
@@ -196,7 +202,7 @@ def numbers(u):
         x, y = 28 + col * col_w, 110 + row * 70
         delay = 0.1 * idx
         parts.append(f'<g style="animation:fade .5s ease {delay:.1f}s backwards">'
-                     f'<text x="{x}" y="{y}" class="t" font-size="26" font-weight="700">{escape(val)}</text>'
+                     f'<text x="{x}" y="{y}" class="t n" font-size="28">{escape(val)}</text>'
                      f'<text x="{x}" y="{y + 20}" class="m" font-size="12">{escape(label)}</text></g>')
     return frame(w, h, "~/ the numbers", "\n".join(parts))
 
@@ -276,7 +282,7 @@ def activity(u, n_days=31):
         f'<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{GREEN_DIM}" stop-opacity="0.55"/><stop offset="1" stop-color="{GREEN_DIM}" stop-opacity="0.02"/>'
         f"</linearGradient></defs>",
-        f'<text x="{w / 2}" y="60" text-anchor="middle" class="g" font-size="15" font-weight="700">{escape(USER[:4])}\'s contribution graph · last {len(days)} days</text>',
+        f'<text x="{w / 2}" y="60" text-anchor="middle" class="g serif" font-size="19">{escape(USER[:4])}\'s contribution graph · last {len(days)} days</text>',
     ]
     for k in range(6):
         y = top + ph * k / 5
