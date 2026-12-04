@@ -130,6 +130,22 @@ projects = [
      ["SOC-style portfolio with a printable", "resume, SEO and Lighthouse 100s."],
      ["Next.js", "TypeScript", "Tailwind"], "#ffb86c"),
 ]
+# open-source security tools (github.com/Premlawand/<repo>)
+ORANGE = "#ffb86c"
+tools = [
+    ("log-sentinel", "Detection · Linux", ["SSH brute force, password spraying and", "logins after attack in auth.log."], ["Python", "SOC", "T1110"], PINK),
+    ("phish-inspector", "Email Security", ["Scores reported .eml phish: SPF/DKIM,", "spoofing, look-alike links, attachments."], ["Python", "Phishing", "T1566"], PURPLE),
+    ("ioc-extractor", "Threat Intel", ["Pulls IPs, domains, hashes and CVEs out", "of reports; refang + defang built in."], ["Python", "CTI", "IOC"], CYAN),
+    ("pcap-hunter", "Network Forensics", ["Pcap parser from scratch: port scans,", "DNS tunneling, beaconing, clear creds."], ["Python", "PCAP", "T1071"], ORANGE),
+    ("win-event-triage", "Detection · Windows", ["ATT&CK-mapped rules for Windows events:", "spray, Mimikatz, new admins, log wipes."], ["Python", "SIEM", "Sysmon"], PINK),
+    ("fw-rule-auditor", "Network Defense", ["Audits iptables and Cisco ACLs: any/any,", "exposed RDP/SMB, shadowed rules."], ["Python", "Firewall", "ACL"], PURPLE),
+    ("vlsm-planner", "Networking", ["VLSM plan plus ready-to-paste Cisco", "sub-interface, VLAN and DHCP config."], ["Python", "Cisco", "CCNA"], CYAN),
+    ("tls-cert-watch", "DevSecOps", ["Cert expiry, trust, hostname, TLS 1.0", "and weak ciphers, with CI exit codes."], ["Python", "TLS", "CI"], ORANGE),
+    ("sec-headers-check", "AppSec", ["Grades HTTP security headers A+ to F:", "HSTS, CSP, cookies, CORS, leaks."], ["Python", "OWASP", "CSP"], PINK),
+    ("incident-report-kit", "Incident Response", ["Incident JSON to a polished report:", "timeline, MTTD, ATT&CK, NIST playbook."], ["Python", "DFIR", "NIST"], PURPLE),
+]
+projects += [(f"tool-{name}", name, tag, desc, tech, color) for name, tag, desc, tech, color in tools]
+
 for slug, title, tag, desc, tech, color in projects:
     W, H = 420, 210
     parts = [
